@@ -1,137 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ClearRate - Find Trustworthy Tenants & Landlords</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        body {
-            margin: 0;
-            font-family: 'Helvetica Neue', sans-serif;
-            background: #f9f9f9;
-            color: #333;
-        }
-        header {
-            background: linear-gradient(to right, #4f46e5, #3b82f6);
-            color: white;
-            padding: 2rem;
-            text-align: center;
-        }
-        nav {
-            display: flex;
-            justify-content: flex-end;
-            background: white;
-            padding: 1rem 2rem;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        nav a {
-            margin-left: 20px;
-            color: #4f46e5;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        .hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            padding: 4rem 2rem;
-            flex-wrap: wrap;
-        }
-        .hero-text {
-            max-width: 500px;
-        }
-        .hero-text h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-        .hero-text p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-        }
-        .hero-text button {
-            background-color: #4f46e5;
-            color: white;
-            border: none;
-            padding: 1rem 2rem;
-            font-size: 1rem;
-            border-radius: 8px;
-            cursor: pointer;
-            margin-right: 1rem;
-        }
-        .hero-image img {
-            max-width: 500px;
-            width: 100%;
-            border-radius: 16px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-        .features {
-            padding: 4rem 2rem;
-            background: #ffffff;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-        .feature-card {
-            background: #f3f4f6;
-            padding: 2rem;
-            border-radius: 12px;
-            text-align: center;
-        }
-        footer {
-            background: #111827;
-            color: #d1d5db;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 4rem;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172c4c">
+  <meta name="description" content="Know the place. Know the people. Firsthand rental property and rental team reviews, with private applicant-authorized rental references.">
+  <title>RentRemark — Know the place. Know the people.</title>
+  <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.js"></script>
 </head>
 <body>
-<nav>
-    <a href="login.html">Login</a>
-    <a href="register.html">Create Account</a>
-</nav>
-
-<header>
-    <h2>
-        Welcome to ClearRate
-    </h2>
-
-    <p>Trust. Transparency. Tenancy.</p>
-</header>
-
-<section class="hero">
-    <div class="hero-text">
-        <h1>Find or Review Your Next Tenant or Landlord</h1>
-        <p>ClearRate makes it easy to leave honest reviews and find reliable people for your next move. Landlords and tenants can finally share their experiences openly and fairly.</p>
-        <button onclick="window.location.href='register.html'">Get Started</button>
-        <p></p>
-        <button onclick="window.location.href='login.html'">Login</button>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="preview-bar" hidden></div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#home" aria-label="RentRemark home"><img src="assets/brand.svg" alt="" width="34" height="34">RentRemark<span class="brand-period">.</span></a>
+      <nav aria-label="Main navigation"><a href="#explore">Explore properties</a><a href="#how-it-works">How it works</a><a href="#landlords">For landlords</a></nav>
+      <div id="account-nav" class="account-nav"><button class="text-button" data-action="login">Sign in</button><button class="button small" data-action="write">Write a review</button></div>
     </div>
-    <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="Happy tenant and landlord handshake">
-    </div>
-</section>
-
-<section class="features">
-    <div class="feature-card">
-        <h2>Verified Reviews</h2>
-        <p>Every user is verified through email and authentication, ensuring real, honest feedback.</p>
-    </div>
-    <div class="feature-card">
-        <h2>Tenant & Landlord Focused</h2>
-        <p>ClearRate is designed specifically for tenant and landlord experiences - no clutter, no distractions.</p>
-    </div>
-    <div class="feature-card">
-        <h2>Secure & Private</h2>
-        <p>Your personal data is protected with the latest security standards and Firebase Authentication.</p>
-    </div>
-</section>
-
-<footer>
-    &copy; 2025 ClearRate. All rights reserved.
-</footer>
-
+  </header>
+  <main id="main" tabindex="-1"><div id="view"><div class="shell loading-state">Getting things ready…</div></div></main>
+  <footer class="site-footer"><div class="shell footer-top"><a class="brand" href="#home"><img src="assets/brand.svg" alt="" width="30" height="30">RentRemark.</a><p>A little perspective.<br>A more confident move.</p><div><a href="#explore">Explore properties</a><a href="#landlords">Landlord workspace</a><a href="#trust">Trust & privacy</a></div></div><div class="shell footer-bottom"><span>© <span id="year"></span> RentRemark · Working brand</span><span>Firsthand experiences. More informed decisions.</span></div></footer>
+  <dialog id="modal"><div id="modal-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="shell">Enable JavaScript to explore properties and manage your account.</p></noscript>
 </body>
 </html>

@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function owner(uid) { return signedIn() && request.auth.uid == uid; }
+    function profileFields(data) {
+      return data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.role in ['tenant', 'landlord'];
+    }
+
+    // Directory metadata and anonymous aggregates only. Trusted Admin SDK seeds/updates these.
+    match /properties/{propertyId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // A role is a UI preference. It never grants landlord or administrator authority.
+    match /users/{uid} {
+      allow get: if owner(uid);
+      allow list: if false;
+      allow create: if owner(uid)
+        && request.resource.data.keys().hasAll(['displayName', 'email', 'role', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['displayName', 'email', 'role', 'createdAt'])
+        && profileFields(request.resource.data)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time;
+      // Legacy profile documents remain readable; legacy privilege flags cannot be modified.
+      allow update: if owner(uid) && profileFields(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'role']);
+      allow delete: if false;
+    }
+
+    // Reviews, grants, tenant references, applications, payments, reports, audits and legacy
+    // reviews_re collections are server-only, including for authenticated contributors.
+    // This default also prevents client forgery of paid/approved/admin verification fields.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

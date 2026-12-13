@@ -1,0 +1,7 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // No evidence uploads or public tenant documents are enabled in this release.
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}
