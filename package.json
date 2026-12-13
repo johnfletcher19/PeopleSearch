@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve.mjs",
-    "test": "node --test tests/firebase-service.test.js tests/demo-service.test.cjs tests/backend-domain.test.cjs tests/backend-admin.test.cjs tests/backend-webhook.test.cjs",
+    "test": "node --test tests/mode.test.js tests/firebase-service.test.js tests/demo-service.test.cjs tests/backend-domain.test.cjs tests/backend-admin.test.cjs tests/backend-webhook.test.cjs",
     "test:rules": "firebase emulators:exec --project demo-rental-lens --only firestore 'node --test tests/firestore.test.cjs tests/backend-emulator.test.cjs'"
   },
   "devDependencies": {
