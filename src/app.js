@@ -1,8 +1,9 @@
 import { runtimeConfig } from './firebase-config.js';
+import { isDemoMode } from './mode.js';
 
 const $ = (selector) => document.querySelector(selector);
 const e = (value = '') => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const demo = new URLSearchParams(location.search).get('demo') === '1';
+const demo = isDemoMode(location.search, runtimeConfig.productionReady, location.hostname);
 const state = { session: null, properties: [], access: {canRead:false,approvedCount:0}, reviews: [], query: '', city: '', sort: 'rating', minRating: 0, reviewSort: 'recent', service: null, revision: 0, authRevision: 0, accessRevision: 0, ready: false, error: '' };
 const iconPaths = {
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',

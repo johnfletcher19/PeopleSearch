@@ -18,7 +18,7 @@ pnpm build
 pnpm dev
 ```
 
-Open `http://127.0.0.1:4173/?demo=1` for the interactive demonstration (or follow the printed development-server URL if a different port is configured). Sample records are demonstration content; they are not imported into Firebase.
+While `productionReady` is false, the root URL opens the interactive demonstration by default. You can also explicitly request it with `?demo=1`. Sample records are fictional and stay in the browser; they are not imported into Firebase. Local `?emulator=1` selects Firebase emulators instead.
 
 For backend/rules integration tests, Java 17 is required by the pinned Firebase CLI 13 emulator:
 
